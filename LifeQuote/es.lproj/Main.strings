@@ -1,0 +1,156 @@
+
+/* Class = "UIButton"; normalTitle = "Sign In"; ObjectID = "action-button"; */
+"action-button.normalTitle" = "Sign In";
+
+/* Class = "UILabel"; text = "LifeQuote"; ObjectID = "app-name-label"; */
+"app-name-label.text" = "LifeQuote";
+
+/* Class = "UITextField"; placeholder = "Confirm password"; ObjectID = "confirm-password-field"; */
+"confirm-password-field.placeholder" = "Confirm password";
+
+/* Class = "UILabel"; text = "— Steve Jobs"; ObjectID = "details-author-label"; */
+"details-author-label.text" = "— Steve Jobs";
+
+/* Class = "UILabel"; text = "This quote emphasizes the importance of passion in achieving excellence."; ObjectID = "details-interpretation-text"; */
+"details-interpretation-text.text" = "This quote emphasizes the importance of passion in achieving excellence.";
+
+/* Class = "UILabel"; text = "AI Interpretation"; ObjectID = "details-interpretation-title"; */
+"details-interpretation-title.text" = "AI Interpretation";
+
+/* Class = "UILabel"; text = "KEY THEMES"; ObjectID = "details-key-themes-label"; */
+"details-key-themes-label.text" = "KEY THEMES";
+
+/* Class = "UILabel"; text = "Palo Alto, California"; ObjectID = "details-location-details"; */
+"details-location-details.text" = "Palo Alto, California";
+
+/* Class = "UILabel"; text = "Stanford University"; ObjectID = "details-location-name"; */
+"details-location-name.text" = "Stanford University";
+
+/* Class = "UILabel"; text = "Origin"; ObjectID = "details-origin-title"; */
+"details-origin-title.text" = "Origin";
+
+/* Class = "UILabel"; text = "\"The only way to do great work is to love what you do.\""; ObjectID = "details-quote-text"; */
+"details-quote-text.text" = "\"The only way to do great work is to love what you do.\"";
+
+/* Class = "UILabel"; text = "Or continue with"; ObjectID = "divider-label"; */
+"divider-label.text" = "Or continue with";
+
+/* Class = "UITextField"; placeholder = "Email address"; ObjectID = "email-field"; */
+"email-field.placeholder" = "Email address";
+
+/* Class = "UIButton"; normalTitle = "Continue with Google"; ObjectID = "google-button"; */
+"google-button.normalTitle" = "Continue with Google";
+
+/* Class = "UILabel"; text = "— Steve Jobs"; ObjectID = "home-author-label"; */
+"home-author-label.text" = "— Steve Jobs";
+
+/* Class = "UIButton"; normalTitle = "  GENERATE AI QUOTES"; ObjectID = "home-generate-button"; */
+"home-generate-button.normalTitle" = "  GENERATE AI QUOTES";
+
+/* Class = "UILabel"; text = "\"The only way to do great work is to love what you do.\""; ObjectID = "home-quote-text-label"; */
+"home-quote-text-label.text" = "\"The only way to do great work is to love what you do.\"";
+
+/* Class = "UITabBarItem"; title = "Home"; ObjectID = "home-tab-item"; */
+"home-tab-item.title" = "Home";
+
+/* Class = "UILabel"; text = "QuoteAI"; ObjectID = "home-title-label"; */
+"home-title-label.text" = "QuoteAI";
+
+/* Class = "UITextField"; placeholder = "Password"; ObjectID = "password-field"; */
+"password-field.placeholder" = "Password";
+
+/* Class = "UILabel"; text = "Quote Preferences"; ObjectID = "prefs-card-title"; */
+"prefs-card-title.text" = "Quote Preferences";
+
+/* Class = "UILabel"; text = "0 / 500 characters"; ObjectID = "prefs-char-count-label"; */
+"prefs-char-count-label.text" = "0 / 500 characters";
+
+/* Class = "UILabel"; text = "Describe Your Ideal Quote"; ObjectID = "prefs-describe-label"; */
+"prefs-describe-label.text" = "Describe Your Ideal Quote";
+
+/* Class = "UITextView"; text = "E.g., I want motivational quotes about overcoming challenges"; ObjectID = "prefs-describe-textview"; */
+"prefs-describe-textview.text" = "E.g., I want motivational quotes about overcoming challenges";
+
+/* Class = "UIButton"; normalTitle = "English"; ObjectID = "prefs-english-button"; */
+"prefs-english-button.normalTitle" = "English";
+
+/* Class = "UILabel"; text = "Quote Language"; ObjectID = "prefs-language-label"; */
+"prefs-language-label.text" = "Quote Language";
+
+/* Class = "UILabel"; text = "Preferences"; ObjectID = "prefs-nav-title"; */
+"prefs-nav-title.text" = "Preferences";
+
+/* Class = "UIButton"; normalTitle = "SAVE PREFERENCES"; ObjectID = "prefs-save-button"; */
+"prefs-save-button.normalTitle" = "SAVE PREFERENCES";
+
+/* Class = "UIButton"; normalTitle = "Español"; ObjectID = "prefs-spanish-button"; */
+"prefs-spanish-button.normalTitle" = "Español";
+
+/* Class = "UIButton"; normalTitle = "Humorous"; ObjectID = "prefs-style-humorous"; */
+"prefs-style-humorous.normalTitle" = "Humorous";
+
+/* Class = "UIButton"; normalTitle = "Inspirational"; ObjectID = "prefs-style-inspirational"; */
+"prefs-style-inspirational.normalTitle" = "Inspirational";
+
+/* Class = "UILabel"; text = "Quote Style"; ObjectID = "prefs-style-label"; */
+"prefs-style-label.text" = "Quote Style";
+
+/* Class = "UIButton"; normalTitle = "Philosophical"; ObjectID = "prefs-style-philosophical"; */
+"prefs-style-philosophical.normalTitle" = "Philosophical";
+
+/* Class = "UIButton"; normalTitle = "Wisdom"; ObjectID = "prefs-style-wisdom"; */
+"prefs-style-wisdom.normalTitle" = "Wisdom";
+
+/* Class = "UITabBarItem"; title = "Preferences"; ObjectID = "prefs-tab-item"; */
+"prefs-tab-item.title" = "Preferences";
+
+/* Class = "UILabel"; text = "Themes"; ObjectID = "prefs-themes-label"; */
+"prefs-themes-label.text" = "Themes";
+
+/* Class = "UILabel"; text = "user@example.com"; ObjectID = "profile-email-label"; */
+"profile-email-label.text" = "user@example.com";
+
+/* Class = "UIButton"; normalTitle = "English"; ObjectID = "profile-english-button"; */
+"profile-english-button.normalTitle" = "English";
+
+/* Class = "UILabel"; text = "App Language"; ObjectID = "profile-language-label"; */
+"profile-language-label.text" = "App Language";
+
+/* Class = "UILabel"; text = "User"; ObjectID = "profile-name-label"; */
+"profile-name-label.text" = "User";
+
+/* Class = "UINavigationItem"; title = "Profile"; ObjectID = "profile-nav-item"; */
+"profile-nav-item.title" = "Profile";
+
+/* Class = "UIButton"; normalTitle = "Sign Out"; ObjectID = "profile-signout-button"; */
+"profile-signout-button.normalTitle" = "Sign Out";
+
+/* Class = "UIButton"; normalTitle = "Español"; ObjectID = "profile-spanish-button"; */
+"profile-spanish-button.normalTitle" = "Español";
+
+/* Class = "UITabBarItem"; title = "Profile"; ObjectID = "profile-tab-item"; */
+"profile-tab-item.title" = "Profile";
+
+/* Class = "UILabel"; text = "Your saved quotes will appear here.\nStart exploring and save your favorites!"; ObjectID = "saved-empty-subtitle"; */
+"saved-empty-subtitle.text" = "Your saved quotes will appear here.\nStart exploring and save your favorites!";
+
+/* Class = "UILabel"; text = "No Saved Quotes Yet"; ObjectID = "saved-empty-title"; */
+"saved-empty-title.text" = "No Saved Quotes Yet";
+
+/* Class = "UINavigationItem"; title = "Saved Quotes"; ObjectID = "saved-nav-item"; */
+"saved-nav-item.title" = "Saved Quotes";
+
+/* Class = "UITabBarItem"; title = "Saved"; ObjectID = "saved-tab-item"; */
+"saved-tab-item.title" = "Saved";
+
+/* Class = "UILabel"; text = "Sign in to continue your journey"; ObjectID = "subtitle-label"; */
+"subtitle-label.text" = "Sign in to continue your journey";
+
+/* Class = "UIButton"; normalTitle = "Sign Up"; ObjectID = "switch-action-button"; */
+"switch-action-button.normalTitle" = "Sign Up";
+
+/* Class = "UILabel"; text = "Don't have an account?"; ObjectID = "switch-prompt-label"; */
+"switch-prompt-label.text" = "Don't have an account?";
+
+/* Class = "UILabel"; text = "Welcome Back"; ObjectID = "title-label"; */
+"title-label.text" = "Welcome Back";

@@ -1,24 +1,507 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24127" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="LoginViewController" id="BYZ-38-t0r" customClass="ViewController" customModule="LifeQuote" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="scroll-view">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="content-view">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="logo-container">
+                                                <rect key="frame" x="156.66666666666666" y="80" width="80" height="80"/>
+                                                <subviews>
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="quote.opening" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="logo-image">
+                                                        <rect key="frame" x="10.333333333333346" y="20.666666666666668" width="59.333333333333343" height="38.666666666666657"/>
+                                                        <color key="tintColor" red="0.35999999999999999" green="0.41999999999999998" blue="0.87" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="44" weight="medium"/>
+                                                    </imageView>
+                                                </subviews>
+                                                <color key="backgroundColor" red="0.35999999999999999" green="0.41999999999999998" blue="0.87" alpha="0.10000000000000001" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="80" id="logo-container-height"/>
+                                                    <constraint firstAttribute="width" constant="80" id="logo-container-width"/>
+                                                    <constraint firstItem="logo-image" firstAttribute="centerX" secondItem="logo-container" secondAttribute="centerX" id="logo-image-centerX"/>
+                                                    <constraint firstItem="logo-image" firstAttribute="centerY" secondItem="logo-container" secondAttribute="centerY" id="logo-image-centerY"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="40"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="LifeQuote" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="app-name-label">
+                                                <rect key="frame" x="24" y="176" width="345" height="38.333333333333343"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="32"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Welcome Back" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="title-label">
+                                                <rect key="frame" x="24" y="238.33333333333334" width="345" height="33.666666666666657"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Sign in to continue your journey" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="subtitle-label">
+                                                <rect key="frame" x="24" y="280" width="345" height="19.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="form-stack">
+                                                <rect key="frame" x="24" y="323.33333333333331" width="345" height="144"/>
+                                                <subviews>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="email-container">
+                                                        <rect key="frame" x="0.0" y="0.0" width="345" height="56"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="envelope.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="email-icon">
+                                                                <rect key="frame" x="16" y="19.666666666666707" width="24" height="16.666666666666664"/>
+                                                                <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="24" id="email-icon-width"/>
+                                                                </constraints>
+                                                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="16" weight="medium"/>
+                                                            </imageView>
+                                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Email address" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="email-field">
+                                                                <rect key="frame" x="52" y="0.0" width="277" height="56"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="emailAddress" textContentType="email"/>
+                                                            </textField>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="56" id="email-container-height"/>
+                                                            <constraint firstItem="email-field" firstAttribute="bottom" secondItem="email-container" secondAttribute="bottom" id="email-field-bottom"/>
+                                                            <constraint firstItem="email-field" firstAttribute="leading" secondItem="email-icon" secondAttribute="trailing" constant="12" id="email-field-leading"/>
+                                                            <constraint firstItem="email-field" firstAttribute="top" secondItem="email-container" secondAttribute="top" id="email-field-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="email-field" secondAttribute="trailing" constant="16" id="email-field-trailing"/>
+                                                            <constraint firstItem="email-icon" firstAttribute="centerY" secondItem="email-container" secondAttribute="centerY" id="email-icon-centerY"/>
+                                                            <constraint firstItem="email-icon" firstAttribute="leading" secondItem="email-container" secondAttribute="leading" constant="16" id="email-icon-leading"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="16"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                <integer key="value" value="1"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="color" keyPath="layer.borderColor">
+                                                                <color key="value" systemColor="separatorColor"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="password-container">
+                                                        <rect key="frame" x="0.0" y="72" width="345" height="56"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="lock.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="password-icon">
+                                                                <rect key="frame" x="16" y="18.666666666666707" width="24" height="18.333333333333329"/>
+                                                                <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="24" id="password-icon-width"/>
+                                                                </constraints>
+                                                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="16" weight="medium"/>
+                                                            </imageView>
+                                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="password-field">
+                                                                <rect key="frame" x="52" y="0.0" width="245" height="56"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES" textContentType="password"/>
+                                                            </textField>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="password-toggle">
+                                                                <rect key="frame" x="305" y="16" width="24" height="24"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="24" id="password-toggle-height"/>
+                                                                    <constraint firstAttribute="width" constant="24" id="password-toggle-width"/>
+                                                                </constraints>
+                                                                <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                                <state key="normal">
+                                                                    <imageReference key="image" image="eye.slash.fill" catalog="system" symbolScale="medium"/>
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="16" weight="medium"/>
+                                                                </state>
+                                                                <connections>
+                                                                    <action selector="togglePasswordVisibility:" destination="BYZ-38-t0r" eventType="touchUpInside" id="password-toggle-action"/>
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="56" id="password-container-height"/>
+                                                            <constraint firstItem="password-field" firstAttribute="bottom" secondItem="password-container" secondAttribute="bottom" id="password-field-bottom"/>
+                                                            <constraint firstItem="password-field" firstAttribute="leading" secondItem="password-icon" secondAttribute="trailing" constant="12" id="password-field-leading"/>
+                                                            <constraint firstItem="password-field" firstAttribute="top" secondItem="password-container" secondAttribute="top" id="password-field-top"/>
+                                                            <constraint firstItem="password-icon" firstAttribute="centerY" secondItem="password-container" secondAttribute="centerY" id="password-icon-centerY"/>
+                                                            <constraint firstItem="password-icon" firstAttribute="leading" secondItem="password-container" secondAttribute="leading" constant="16" id="password-icon-leading"/>
+                                                            <constraint firstItem="password-toggle" firstAttribute="centerY" secondItem="password-container" secondAttribute="centerY" id="password-toggle-centerY"/>
+                                                            <constraint firstItem="password-toggle" firstAttribute="leading" secondItem="password-field" secondAttribute="trailing" constant="8" id="password-toggle-leading"/>
+                                                            <constraint firstAttribute="trailing" secondItem="password-toggle" secondAttribute="trailing" constant="16" id="password-toggle-trailing"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="16"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                <integer key="value" value="1"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="color" keyPath="layer.borderColor">
+                                                                <color key="value" systemColor="separatorColor"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-password-container">
+                                                        <rect key="frame" x="0.0" y="144" width="345" height="0.0"/>
+                                                        <subviews>
+                                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="lock.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-password-icon">
+                                                                <rect key="frame" x="16" y="-9.3333333333332948" width="24" height="18.333333333333329"/>
+                                                                <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="24" id="confirm-password-icon-width"/>
+                                                                </constraints>
+                                                                <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="16" weight="medium"/>
+                                                            </imageView>
+                                                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Confirm password" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-password-field">
+                                                                <rect key="frame" x="52" y="0.0" width="245" height="0.0"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" secureTextEntry="YES" textContentType="new-password"/>
+                                                            </textField>
+                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="confirm-password-toggle">
+                                                                <rect key="frame" x="305" y="-12" width="24" height="24"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="24" id="confirm-password-toggle-height"/>
+                                                                    <constraint firstAttribute="width" constant="24" id="confirm-password-toggle-width"/>
+                                                                </constraints>
+                                                                <color key="tintColor" systemColor="tertiaryLabelColor"/>
+                                                                <state key="normal">
+                                                                    <imageReference key="image" image="eye.slash.fill" catalog="system" symbolScale="medium"/>
+                                                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="16" weight="medium"/>
+                                                                </state>
+                                                                <connections>
+                                                                    <action selector="toggleConfirmPasswordVisibility:" destination="BYZ-38-t0r" eventType="touchUpInside" id="confirm-password-toggle-action"/>
+                                                                </connections>
+                                                            </button>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="confirm-password-field" firstAttribute="bottom" secondItem="confirm-password-container" secondAttribute="bottom" id="confirm-password-field-bottom"/>
+                                                            <constraint firstItem="confirm-password-field" firstAttribute="leading" secondItem="confirm-password-icon" secondAttribute="trailing" constant="12" id="confirm-password-field-leading"/>
+                                                            <constraint firstItem="confirm-password-field" firstAttribute="top" secondItem="confirm-password-container" secondAttribute="top" id="confirm-password-field-top"/>
+                                                            <constraint firstAttribute="height" id="confirm-password-height-constraint"/>
+                                                            <constraint firstItem="confirm-password-icon" firstAttribute="centerY" secondItem="confirm-password-container" secondAttribute="centerY" id="confirm-password-icon-centerY"/>
+                                                            <constraint firstItem="confirm-password-icon" firstAttribute="leading" secondItem="confirm-password-container" secondAttribute="leading" constant="16" id="confirm-password-icon-leading"/>
+                                                            <constraint firstItem="confirm-password-toggle" firstAttribute="centerY" secondItem="confirm-password-container" secondAttribute="centerY" id="confirm-password-toggle-centerY"/>
+                                                            <constraint firstItem="confirm-password-toggle" firstAttribute="leading" secondItem="confirm-password-field" secondAttribute="trailing" constant="8" id="confirm-password-toggle-leading"/>
+                                                            <constraint firstAttribute="trailing" secondItem="confirm-password-toggle" secondAttribute="trailing" constant="16" id="confirm-password-toggle-trailing"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <integer key="value" value="16"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                                <integer key="value" value="1"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                            <userDefinedRuntimeAttribute type="color" keyPath="layer.borderColor">
+                                                                <color key="value" systemColor="separatorColor"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                </subviews>
+                                            </stackView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="action-button">
+                                                <rect key="frame" x="24" y="491.33333333333326" width="345" height="56"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="56" id="action-button-height"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                                <state key="normal" title="Sign In">
+                                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="16"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="didTapAction:" destination="BYZ-38-t0r" eventType="touchUpInside" id="action-button-action"/>
+                                                </connections>
+                                            </button>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="status-label">
+                                                <rect key="frame" x="24" y="563.33333333333337" width="345" height="0.0"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="14"/>
+                                                <color key="textColor" systemColor="systemRedColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="divider-stack">
+                                                <rect key="frame" x="24" y="587.33333333333337" width="345" height="1"/>
+                                                <subviews>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="left-divider">
+                                                        <rect key="frame" x="0.0" y="0.0" width="110.66666666666667" height="1"/>
+                                                        <color key="backgroundColor" systemColor="separatorColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="1" id="left-divider-height"/>
+                                                        </constraints>
+                                                    </view>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Or continue with" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="divider-label">
+                                                        <rect key="frame" x="122.66666666666666" y="0.0" width="100" height="1"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="right-divider">
+                                                        <rect key="frame" x="234.66666666666671" y="0.0" width="110.33333333333334" height="1"/>
+                                                        <color key="backgroundColor" systemColor="separatorColor"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="1" id="right-divider-height"/>
+                                                        </constraints>
+                                                    </view>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="left-divider" firstAttribute="width" secondItem="right-divider" secondAttribute="width" id="dividers-equal-width"/>
+                                                </constraints>
+                                            </stackView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="google-button">
+                                                <rect key="frame" x="24" y="604.33333333333337" width="345" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="google-button-height"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="8" maxY="0.0"/>
+                                                <state key="normal" title="Continue with Google">
+                                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <integer key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.borderWidth">
+                                                        <integer key="value" value="1"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                    <userDefinedRuntimeAttribute type="color" keyPath="layer.borderColor">
+                                                        <color key="value" systemColor="separatorColor"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="didTapGoogleSignIn:" destination="BYZ-38-t0r" eventType="touchUpInside" id="google-button-action"/>
+                                                </connections>
+                                            </button>
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="switch-mode-stack">
+                                                <rect key="frame" x="85.666666666666686" y="678.33333333333337" width="222" height="30"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Don't have an account?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="switch-prompt-label">
+                                                        <rect key="frame" x="0.0" y="0.0" width="161" height="30"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="switch-action-button">
+                                                        <rect key="frame" x="165" y="0.0" width="57" height="30"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                                                        <state key="normal" title="Sign Up">
+                                                            <color key="titleColor" red="0.35999999999999999" green="0.41999999999999998" blue="0.87" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        </state>
+                                                        <connections>
+                                                            <action selector="didTapSwitchMode:" destination="BYZ-38-t0r" eventType="touchUpInside" id="switch-action-button-action"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                            </stackView>
+                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="spinner">
+                                                <rect key="frame" x="186.66666666666666" y="509.33333333333326" width="20" height="20"/>
+                                                <color key="color" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            </activityIndicatorView>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstItem="action-button" firstAttribute="leading" secondItem="content-view" secondAttribute="leading" constant="24" id="action-button-leading"/>
+                                            <constraint firstItem="action-button" firstAttribute="top" secondItem="form-stack" secondAttribute="bottom" constant="24" id="action-button-top"/>
+                                            <constraint firstItem="action-button" firstAttribute="trailing" secondItem="content-view" secondAttribute="trailing" constant="-24" id="action-button-trailing"/>
+                                            <constraint firstItem="app-name-label" firstAttribute="leading" secondItem="content-view" secondAttribute="leading" constant="24" id="app-name-leading"/>
+                                            <constraint firstItem="app-name-label" firstAttribute="top" secondItem="logo-container" secondAttribute="bottom" constant="16" id="app-name-top"/>
+                                            <constraint firstItem="app-name-label" firstAttribute="trailing" secondItem="content-view" secondAttribute="trailing" constant="-24" id="app-name-trailing"/>
+                                            <constraint firstItem="divider-label" firstAttribute="centerY" secondItem="left-divider" secondAttribute="centerY" id="divider-label-centerY"/>
+                                            <constraint firstItem="divider-stack" firstAttribute="leading" secondItem="content-view" secondAttribute="leading" constant="24" id="divider-stack-leading"/>
+                                            <constraint firstItem="divider-stack" firstAttribute="top" secondItem="status-label" secondAttribute="bottom" constant="24" id="divider-stack-top"/>
+                                            <constraint firstItem="divider-stack" firstAttribute="trailing" secondItem="content-view" secondAttribute="trailing" constant="-24" id="divider-stack-trailing"/>
+                                            <constraint firstItem="form-stack" firstAttribute="leading" secondItem="content-view" secondAttribute="leading" constant="24" id="form-stack-leading"/>
+                                            <constraint firstItem="form-stack" firstAttribute="top" secondItem="subtitle-label" secondAttribute="bottom" constant="24" id="form-stack-top"/>
+                                            <constraint firstItem="form-stack" firstAttribute="trailing" secondItem="content-view" secondAttribute="trailing" constant="-24" id="form-stack-trailing"/>
+                                            <constraint firstItem="google-button" firstAttribute="leading" secondItem="content-view" secondAttribute="leading" constant="24" id="google-button-leading"/>
+                                            <constraint firstItem="google-button" firstAttribute="top" secondItem="divider-stack" secondAttribute="bottom" constant="16" id="google-button-top"/>
+                                            <constraint firstItem="google-button" firstAttribute="trailing" secondItem="content-view" secondAttribute="trailing" constant="-24" id="google-button-trailing"/>
+                                            <constraint firstItem="logo-container" firstAttribute="centerX" secondItem="content-view" secondAttribute="centerX" id="logo-container-centerX"/>
+                                            <constraint firstItem="logo-container" firstAttribute="top" secondItem="content-view" secondAttribute="top" constant="80" id="logo-container-top"/>
+                                            <constraint firstItem="spinner" firstAttribute="centerX" secondItem="action-button" secondAttribute="centerX" id="spinner-centerX"/>
+                                            <constraint firstItem="spinner" firstAttribute="centerY" secondItem="action-button" secondAttribute="centerY" id="spinner-centerY"/>
+                                            <constraint firstItem="status-label" firstAttribute="leading" secondItem="content-view" secondAttribute="leading" constant="24" id="status-label-leading"/>
+                                            <constraint firstItem="status-label" firstAttribute="top" secondItem="action-button" secondAttribute="bottom" constant="16" id="status-label-top"/>
+                                            <constraint firstItem="status-label" firstAttribute="trailing" secondItem="content-view" secondAttribute="trailing" constant="-24" id="status-label-trailing"/>
+                                            <constraint firstItem="subtitle-label" firstAttribute="leading" secondItem="content-view" secondAttribute="leading" constant="24" id="subtitle-leading"/>
+                                            <constraint firstItem="subtitle-label" firstAttribute="top" secondItem="title-label" secondAttribute="bottom" constant="8" id="subtitle-top"/>
+                                            <constraint firstItem="subtitle-label" firstAttribute="trailing" secondItem="content-view" secondAttribute="trailing" constant="-24" id="subtitle-trailing"/>
+                                            <constraint firstItem="switch-mode-stack" firstAttribute="bottom" secondItem="content-view" secondAttribute="bottom" priority="250" constant="-40" id="switch-mode-stack-bottom"/>
+                                            <constraint firstItem="switch-mode-stack" firstAttribute="centerX" secondItem="content-view" secondAttribute="centerX" id="switch-mode-stack-centerX"/>
+                                            <constraint firstItem="switch-mode-stack" firstAttribute="top" secondItem="google-button" secondAttribute="bottom" constant="24" id="switch-mode-stack-top"/>
+                                            <constraint firstItem="title-label" firstAttribute="leading" secondItem="content-view" secondAttribute="leading" constant="24" id="title-leading"/>
+                                            <constraint firstItem="title-label" firstAttribute="top" secondItem="app-name-label" secondAttribute="bottom" constant="24" id="title-top"/>
+                                            <constraint firstItem="title-label" firstAttribute="trailing" secondItem="content-view" secondAttribute="trailing" constant="-24" id="title-trailing"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="content-view" firstAttribute="bottom" secondItem="scroll-view" secondAttribute="bottom" id="content-view-bottom"/>
+                                    <constraint firstItem="content-view" firstAttribute="height" secondItem="scroll-view" secondAttribute="height" priority="250" id="content-view-height"/>
+                                    <constraint firstItem="content-view" firstAttribute="leading" secondItem="scroll-view" secondAttribute="leading" id="content-view-leading"/>
+                                    <constraint firstItem="content-view" firstAttribute="top" secondItem="scroll-view" secondAttribute="top" id="content-view-top"/>
+                                    <constraint firstItem="content-view" firstAttribute="trailing" secondItem="scroll-view" secondAttribute="trailing" id="content-view-trailing"/>
+                                    <constraint firstItem="content-view" firstAttribute="width" secondItem="scroll-view" secondAttribute="width" id="content-view-width"/>
+                                </constraints>
+                            </scrollView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="scroll-view" firstAttribute="bottom" secondItem="8bC-Xf-vdC" secondAttribute="bottom" id="scroll-view-bottom"/>
+                            <constraint firstItem="scroll-view" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="scroll-view-leading"/>
+                            <constraint firstItem="scroll-view" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="scroll-view-top"/>
+                            <constraint firstItem="scroll-view" firstAttribute="trailing" secondItem="8bC-Xf-vdC" secondAttribute="trailing" id="scroll-view-trailing"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="actionButton" destination="action-button" id="action-button-outlet"/>
+                        <outlet property="appNameLabel" destination="app-name-label" id="app-name-label-outlet"/>
+                        <outlet property="confirmPasswordContainer" destination="confirm-password-container" id="confirm-password-container-outlet"/>
+                        <outlet property="confirmPasswordField" destination="confirm-password-field" id="confirm-password-field-outlet"/>
+                        <outlet property="confirmPasswordHeightConstraint" destination="confirm-password-height-constraint" id="confirm-password-height-constraint-outlet"/>
+                        <outlet property="confirmPasswordToggle" destination="confirm-password-toggle" id="confirm-password-toggle-outlet"/>
+                        <outlet property="emailContainer" destination="email-container" id="email-container-outlet"/>
+                        <outlet property="emailField" destination="email-field" id="email-field-outlet"/>
+                        <outlet property="googleButton" destination="google-button" id="google-button-outlet"/>
+                        <outlet property="logoContainerView" destination="logo-container" id="logo-container-outlet"/>
+                        <outlet property="passwordContainer" destination="password-container" id="password-container-outlet"/>
+                        <outlet property="passwordField" destination="password-field" id="password-field-outlet"/>
+                        <outlet property="passwordToggle" destination="password-toggle" id="password-toggle-outlet"/>
+                        <outlet property="spinner" destination="spinner" id="spinner-outlet"/>
+                        <outlet property="statusLabel" destination="status-label" id="status-label-outlet"/>
+                        <outlet property="subtitleLabel" destination="subtitle-label" id="subtitle-label-outlet"/>
+                        <outlet property="switchActionButton" destination="switch-action-button" id="switch-action-button-outlet"/>
+                        <outlet property="switchPromptLabel" destination="switch-prompt-label" id="switch-prompt-label-outlet"/>
+                        <outlet property="titleLabel" destination="title-label" id="title-label-outlet"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="138" y="77"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="ayZ-pP-s3H">
+            <objects>
+                <viewController id="Qbj-om-3gI" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="fmW-Dj-c2J">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="R2m-lG-bMg"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="m50-gf-fuH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="972" y="77"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="FJp-xU-Wvn">
+            <objects>
+                <viewController id="8fX-sP-QRj" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="J6m-rB-NsZ">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="Buo-3E-PQo"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9xo-SX-qRo" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1790" y="77"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="cF2-d1-73O">
+            <objects>
+                <viewController id="SsM-nY-iEO" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Lvt-xB-lTU">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="FX8-mX-KqH"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="EjQ-y7-A7L" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2734" y="77"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="qm9-Cm-8IH">
+            <objects>
+                <viewController id="bkS-VE-mQt" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="M4a-eG-VjV">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="pQH-iP-kYd"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="GpW-oC-gnS" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3593" y="77"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="fKm-h0-0s3">
+            <objects>
+                <viewController id="DUg-DM-B4K" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="A24-yP-tYV">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="veK-oR-lsR"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mYm-C0-GeT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="4541" y="-13"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="envelope.fill" catalog="system" width="128" height="85"/>
+        <image name="eye.slash.fill" catalog="system" width="128" height="96"/>
+        <image name="lock.fill" catalog="system" width="111" height="128"/>
+        <image name="quote.opening" catalog="system" width="128" height="78"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="separatorColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.28999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="tertiaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.29803921570000003" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
 </document>
