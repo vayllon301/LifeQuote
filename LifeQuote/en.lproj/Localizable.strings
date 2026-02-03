@@ -1,0 +1,15 @@
+/* Localizable.strings (English) */
+
+"error" = "Error";
+"ok" = "OK";
+"cancel" = "Cancel";
+"delete" = "Delete";
+"home-generate-button" = "GENERATE AI QUOTES";
+"home-tab-item" = "Home";
+"saved-tab-item" = "Saved";
+"profile-tab-item" = "Profile";
+"profile-language-label" = "App Language";
+"profile-signout-button" = "Sign Out";
+"saved-nav-item" = "Saved Quotes";
+"saved-empty-title" = "No Saved Quotes Yet";
+"saved-empty-subtitle" = "Your saved quotes will appear here.\nStart exploring and save your favorites!";

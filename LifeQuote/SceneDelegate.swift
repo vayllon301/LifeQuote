@@ -2,7 +2,7 @@
 //  SceneDelegate.swift
 //  LifeQuote
 //
-//  Created by Blanca Barrufet on 20/1/26.
+//  Created by Blanca Barrufet on 15/12/25.
 //
 
 import UIKit
@@ -12,47 +12,82 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        guard let _ = (scene as? UIWindowScene) else { return }
+        guard let windowScene = (scene as? UIWindowScene) else { return }
         
-        // Handle deep link if app was launched via URL
+        if AuthService.shared.isSignedIn {
+            let storyboard = UIStoryboard(name: "Main", bundle: nil)
+            if let tabBarController = storyboard.instantiateViewController(withIdentifier: "MainTabBarController") as? UITabBarController {
+                window = UIWindow(windowScene: windowScene)
+                window?.rootViewController = tabBarController
+                window?.makeKeyAndVisible()
+                return
+            }
+        }
+        
         if let urlContext = connectionOptions.urlContexts.first {
             handleIncomingURL(urlContext.url)
         }
     }
     
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-        // Handle deep link when app is already running
+        
         guard let url = URLContexts.first?.url else { return }
         handleIncomingURL(url)
     }
     
     private func handleIncomingURL(_ url: URL) {
-        // Check if this is an OAuth callback
+        
         guard url.scheme == "lifequote",
               url.host == "login-callback" else {
             return
         }
         
-        // Handle the OAuth callback
         Task {
             do {
                 try await AuthService.shared.handleOAuthCallback(url: url)
                 
-                // Navigate to home screen after successful authentication
                 await MainActor.run {
-                    if let viewController = window?.rootViewController as? ViewController {
-                        viewController.handleSuccessfulOAuth()
-                    }
+                    navigateToMainTabBar()
                 }
             } catch {
                 print("OAuth callback error: \(error.localizedDescription)")
                 
-                // Show error to user
                 await MainActor.run {
                     if let viewController = window?.rootViewController as? ViewController {
                         viewController.handleOAuthError(error)
                     }
                 }
+            }
+        }
+    }
+    
+    private func navigateToMainTabBar() {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        if let tabBarController = storyboard.instantiateViewController(withIdentifier: "MainTabBarController") as? UITabBarController {
+            tabBarController.modalPresentationStyle = .fullScreen
+
+            if let rootVC = window?.rootViewController {
+                if rootVC.presentedViewController != nil {
+                    rootVC.dismiss(animated: false) {
+                        self.window?.rootViewController = tabBarController
+                    }
+                } else {
+                    window?.rootViewController = tabBarController
+                }
+            }
+        }
+    }
+
+    func checkAuthState() {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+
+        if AuthService.shared.isSignedIn {
+            if let tabBarController = storyboard.instantiateViewController(withIdentifier: "MainTabBarController") as? UITabBarController {
+                window?.rootViewController = tabBarController
+            }
+        } else {
+            if let loginVC = storyboard.instantiateInitialViewController() {
+                window?.rootViewController = loginVC
             }
         }
     }

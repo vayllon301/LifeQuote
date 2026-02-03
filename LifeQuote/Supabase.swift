@@ -2,7 +2,7 @@
 //  Supabase.swift
 //  LifeQuote
 //
-//  Created by Blanca Barrufet on 23/1/26.
+//  Created by Blanca Barrufet on 15/12/25.
 //
 
 import Foundation

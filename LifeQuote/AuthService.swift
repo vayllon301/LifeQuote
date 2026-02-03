@@ -12,6 +12,34 @@ final class AuthService {
         client.auth.currentUser?.email
     }
 
+    var currentUserName: String? {
+        // busco nombre de supabase
+        if let metadata = client.auth.currentUser?.userMetadata {
+            if let fullName = metadata["full_name"]?.stringValue {
+                return fullName
+            }
+            if let name = metadata["name"]?.stringValue {
+                return name
+            }
+        }
+        return nil
+    }
+
+    var currentUserAvatarURL: URL? {
+        // de google oauth tmb
+        if let metadata = client.auth.currentUser?.userMetadata {
+            if let avatarURLString = metadata["avatar_url"]?.stringValue,
+               let url = URL(string: avatarURLString) {
+                return url
+            }
+            if let pictureURLString = metadata["picture"]?.stringValue,
+               let url = URL(string: pictureURLString) {
+                return url
+            }
+        }
+        return nil
+    }
+
     var isSignedIn: Bool {
         client.auth.currentSession != nil
     }
@@ -25,14 +53,12 @@ final class AuthService {
     }
     
     func signInWithGoogle(presentingViewController: UIViewController) async throws {
-        // For web-based OAuth (Google configured as web app)
-        // We'll use Supabase's built-in OAuth which handles PKCE automatically
-        let oauthURL = try await client.auth.getOAuthSignInURL(
+        // Suppabase
+        let oauthURL = try client.auth.getOAuthSignInURL(
             provider: .google,
             redirectTo: URL(string: "lifequote://login-callback")
         )
         
-        // Use a continuation to make the callback-based API work with async/await
         return try await withCheckedThrowingContinuation { continuation in
             Task { @MainActor in
                 if #available(iOS 12.0, *) {
@@ -52,7 +78,6 @@ final class AuthService {
                             return
                         }
                         
-                        // Process the callback URL
                         Task {
                             do {
                                 try await self.handleOAuthCallback(url: callbackURL)
@@ -67,7 +92,6 @@ final class AuthService {
                     session.start()
                 } else {
                     UIApplication.shared.open(oauthURL)
-                    // For iOS < 12, we'll rely on SceneDelegate to handle the callback
                     continuation.resume()
                 }
             }
@@ -75,7 +99,7 @@ final class AuthService {
     }
     
     func handleOAuthCallback(url: URL) async throws {
-        // Handle the OAuth callback URL
+        // maneja la url de oauth
         try await client.auth.session(from: url)
     }
 

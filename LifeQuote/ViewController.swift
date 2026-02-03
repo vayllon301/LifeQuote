@@ -2,16 +2,14 @@
 //  ViewController.swift
 //  LifeQuote
 //
-//  Created by Blanca Barrufet on 20/1/26.
+//  Created by Blanca Barrufet on 15/12/25.
 //
 
 import UIKit
 import AuthenticationServices
 
 final class ViewController: UIViewController {
-    
-    // MARK: - Types
-    
+
     private enum Mode {
         case login
         case register
@@ -51,9 +49,7 @@ final class ViewController: UIViewController {
             }
         }
     }
-    
-    // MARK: - IBOutlets
-    
+
     @IBOutlet weak var logoContainerView: UIView!
     @IBOutlet weak var appNameLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
@@ -79,9 +75,7 @@ final class ViewController: UIViewController {
     
     @IBOutlet weak var switchPromptLabel: UILabel!
     @IBOutlet weak var switchActionButton: UIButton!
-    
-    // MARK: - Properties
-    
+
     private var mode: Mode = .login {
         didSet {
             updateUIForMode(animated: true)
@@ -90,13 +84,10 @@ final class ViewController: UIViewController {
     
     private var confirmPasswordVisibleHeightConstraint: NSLayoutConstraint?
     
-    // MARK: - Colors
     
     private let primaryColor = UIColor(red: 0.36, green: 0.42, blue: 0.87, alpha: 1.0)
     private let secondaryColor = UIColor(red: 0.56, green: 0.35, blue: 0.85, alpha: 1.0)
-    
-    // MARK: - Lifecycle
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -107,7 +98,7 @@ final class ViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        // If Supabase has a persisted session, skip auth.
+        // si supabase tiene una sesion, no hacer el auth.
         if AuthService.shared.isSignedIn, presentedViewController == nil {
             presentHome()
         }
@@ -117,44 +108,37 @@ final class ViewController: UIViewController {
         super.viewDidLayoutSubviews()
         updateGradients()
     }
-    
-    // MARK: - UI Setup
-    
+
     private func setupUI() {
-        // Configure text field delegates
         emailField.delegate = self
         passwordField.delegate = self
         confirmPasswordField.delegate = self
         
-        // Store the visible height constraint
         confirmPasswordVisibleHeightConstraint = confirmPasswordContainer.heightAnchor.constraint(equalToConstant: 56)
         
-        // Configure action button gradient
         actionButton.backgroundColor = .clear
         
-        // Configure Google button with icon
         setupGoogleButton()
     }
     
     private func setupGoogleButton() {
-        // Configure Google button with icon
-        // For now, using a placeholder icon. You should add a Google logo asset to your project
-        // and replace this with: UIImage(named: "google-logo")
-        let config = UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
-        let icon = UIImage(systemName: "g.circle.fill", withConfiguration: config)
+        let iconConfig = UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
+        let icon = UIImage(systemName: "g.circle.fill", withConfiguration: iconConfig)
         
-        googleButton.setImage(icon, for: .normal)
+        var config = UIButton.Configuration.plain()
+        config.image = icon
+        config.imagePlacement = .leading
+        config.imagePadding = 8
+        
+        if let existingTitle = googleButton.titleLabel?.text {
+            config.title = existingTitle
+        }
+        
+        googleButton.configuration = config
         googleButton.tintColor = .label
-        googleButton.semanticContentAttribute = .forceLeftToRight
-        googleButton.imageView?.contentMode = .scaleAspectFit
-        
-        // Adjust spacing between icon and text
-        googleButton.imageEdgeInsets = UIEdgeInsets(top: 0, left: -8, bottom: 0, right: 8)
-        googleButton.titleEdgeInsets = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: -8)
     }
     
     private func updateGradients() {
-        // Add gradient to action button
         actionButton.layer.sublayers?.filter { $0 is CAGradientLayer }.forEach { $0.removeFromSuperlayer() }
         
         let gradientLayer = CAGradientLayer()
@@ -165,14 +149,12 @@ final class ViewController: UIViewController {
         gradientLayer.cornerRadius = 16
         actionButton.layer.insertSublayer(gradientLayer, at: 0)
         
-        // Add shadow
         actionButton.layer.shadowColor = primaryColor.cgColor
         actionButton.layer.shadowOffset = CGSize(width: 0, height: 4)
         actionButton.layer.shadowRadius = 12
         actionButton.layer.shadowOpacity = 0.3
     }
     
-    // MARK: - Keyboard Handling
     
     private func setupKeyboardHandling() {
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
@@ -211,8 +193,6 @@ final class ViewController: UIViewController {
         scrollView.verticalScrollIndicatorInsets = .zero
     }
     
-    // MARK: - UI Updates
-    
     private func updateUIForMode(animated: Bool) {
         titleLabel.text = mode.title
         subtitleLabel.text = mode.subtitle
@@ -244,9 +224,7 @@ final class ViewController: UIViewController {
             container.layer.borderWidth = hasError ? 2 : 1
         }
     }
-    
-    // MARK: - IBActions
-    
+
     @IBAction func togglePasswordVisibility(_ sender: UIButton) {
         let isPasswordField = sender == passwordToggle
         let textField = isPasswordField ? passwordField : confirmPasswordField
@@ -269,7 +247,6 @@ final class ViewController: UIViewController {
         statusLabel.text = nil
         dismissKeyboard()
         
-        // Reset field highlights
         highlightField(emailContainer, hasError: false)
         highlightField(passwordContainer, hasError: false)
         highlightField(confirmPasswordContainer, hasError: false)
@@ -278,7 +255,6 @@ final class ViewController: UIViewController {
         let password = passwordField.text ?? ""
         let confirmPassword = confirmPasswordField.text ?? ""
         
-        // Validation
         guard !email.isEmpty else {
             highlightField(emailContainer, hasError: true)
             statusLabel.text = "Please enter your email address."
@@ -364,37 +340,18 @@ final class ViewController: UIViewController {
     }
     
     private func presentHome() {
-        let tabBarController = UITabBarController()
+        guard let storyboard = storyboard,
+              let tabBarController = storyboard.instantiateViewController(withIdentifier: "MainTabBarController") as? UITabBarController else {
+            
+            let home = HomeViewController()
+            home.modalPresentationStyle = .fullScreen
+            present(home, animated: true)
+            return
+        }
+        
         tabBarController.modalPresentationStyle = .fullScreen
-
-        // Create view controllers for each tab
-        let homeVC = HomeViewController()
-        homeVC.title = "Home"
-        let homeNav = UINavigationController(rootViewController: homeVC)
-        homeNav.tabBarItem = UITabBarItem(title: "Home", image: UIImage(systemName: "house.fill"), tag: 0)
-
-        let savedVC = SavedViewController()
-        savedVC.title = "Saved"
-        savedVC.tabBarItem = UITabBarItem(title: "Saved", image: UIImage(systemName: "bookmark.fill"), tag: 1)
-
-        let preferencesVC = PreferencesViewController()
-        preferencesVC.title = "Preferences"
-        preferencesVC.tabBarItem = UITabBarItem(title: "Preferences", image: UIImage(systemName: "gearshape.fill"), tag: 2)
-
-        let profileVC = ProfileViewController()
-        profileVC.title = "Profile"
-        profileVC.tabBarItem = UITabBarItem(title: "Profile", image: UIImage(systemName: "person.fill"), tag: 3)
-
-        // Set the view controllers
-        tabBarController.viewControllers = [homeNav, savedVC, preferencesVC, profileVC]
-
-        // Configure tab bar appearance
-        tabBarController.tabBar.tintColor = UIColor(red: 0.36, green: 0.42, blue: 0.87, alpha: 1.0)
-
         present(tabBarController, animated: true)
     }
-    
-    // MARK: - Google Sign In
     
     @IBAction func didTapGoogleSignIn(_ sender: Any) {
         statusLabel.text = nil
@@ -404,14 +361,14 @@ final class ViewController: UIViewController {
             do {
                 setLoading(true)
                 try await AuthService.shared.signInWithGoogle(presentingViewController: self)
-                // OAuth succeeded, navigate to home
+                
                 setLoading(false)
                 presentHome()
             } catch {
-                // Handle user cancellation gracefully
+               
                 let nsError = error as NSError
                 if nsError.domain == "com.apple.AuthenticationServices.WebAuthenticationSession" && nsError.code == 1 {
-                    // User cancelled - just stop loading, don't show error
+                    
                     statusLabel.text = nil
                 } else {
                     statusLabel.text = "Google sign in failed: \(error.localizedDescription)"
@@ -421,29 +378,34 @@ final class ViewController: UIViewController {
         }
     }
     
-    // Called by SceneDelegate after successful OAuth callback
     func handleSuccessfulOAuth() {
         setLoading(false)
         presentHome()
     }
     
-    // Called by SceneDelegate if OAuth callback fails
     func handleOAuthError(_ error: Error) {
         statusLabel.text = "Authentication failed: \(error.localizedDescription)"
         setLoading(false)
     }
 }
 
-// MARK: - ASWebAuthenticationPresentationContextProviding
-
 @available(iOS 12.0, *)
 extension ViewController: ASWebAuthenticationPresentationContextProviding {
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        return view.window ?? ASPresentationAnchor()
+        if let window = view.window {
+            return window
+        }
+
+        let windowScene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+            ?? UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first
+
+        return ASPresentationAnchor(windowScene: windowScene!)
     }
 }
-
-// MARK: - UITextFieldDelegate
 
 extension ViewController: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {

@@ -2,143 +2,165 @@
 //  ProfileViewController.swift
 //  LifeQuote
 //
-//  Created by Blanca Barrufet on 23/1/26.
+//  Created by Blanca Barrufet on 15/12/25.
 //
 
 import UIKit
 
 final class ProfileViewController: UIViewController {
-    
-    private let profileImageView = UIImageView()
-    private let nameLabel = UILabel()
-    private let emailLabel = UILabel()
-    private let logoutButton = UIButton(type: .system)
-    private let spinner = UIActivityIndicatorView(style: .medium)
-    private let statusLabel = UILabel()
-    
+
+    @IBOutlet weak var avatarImageView: UIImageView!
+    @IBOutlet weak var nameLabel: UILabel!
+    @IBOutlet weak var emailLabel: UILabel!
+    @IBOutlet weak var englishButton: UIButton!
+    @IBOutlet weak var spanishButton: UIButton!
+    @IBOutlet weak var signOutButton: UIButton!
+    @IBOutlet weak var loadingIndicator: UIActivityIndicatorView!
+
     private let primaryColor = UIColor(red: 0.36, green: 0.42, blue: 0.87, alpha: 1.0)
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupUI()
-        loadUserInfo()
+        configureAvatarImageView()
+        loadUserData()
     }
-    
-    private func setupUI() {
-        view.backgroundColor = .systemBackground
-        
-        // Profile image
-        profileImageView.image = UIImage(systemName: "person.circle.fill")
-        profileImageView.tintColor = primaryColor
-        profileImageView.contentMode = .scaleAspectFit
-        profileImageView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(profileImageView)
-        
-        // Name label
-        nameLabel.text = "User Profile"
-        nameLabel.font = .systemFont(ofSize: 24, weight: .bold)
-        nameLabel.textColor = .label
-        nameLabel.textAlignment = .center
-        nameLabel.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(nameLabel)
-        
-        // Email label
-        emailLabel.font = .systemFont(ofSize: 16, weight: .regular)
-        emailLabel.textColor = .secondaryLabel
-        emailLabel.textAlignment = .center
-        emailLabel.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(emailLabel)
-        
-        // Status label
-        statusLabel.font = .systemFont(ofSize: 14, weight: .medium)
-        statusLabel.textColor = .systemRed
-        statusLabel.textAlignment = .center
-        statusLabel.numberOfLines = 0
-        statusLabel.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(statusLabel)
-        
-        // Logout button
-        logoutButton.setTitle("Sign Out", for: .normal)
-        logoutButton.setTitleColor(.white, for: .normal)
-        logoutButton.titleLabel?.font = .systemFont(ofSize: 16, weight: .semibold)
-        logoutButton.backgroundColor = .systemRed.withAlphaComponent(0.9)
-        logoutButton.layer.cornerRadius = 12
-        logoutButton.translatesAutoresizingMaskIntoConstraints = false
-        logoutButton.addTarget(self, action: #selector(didTapLogout), for: .touchUpInside)
-        view.addSubview(logoutButton)
-        
-        // Spinner
-        spinner.color = .white
-        spinner.hidesWhenStopped = true
-        spinner.translatesAutoresizingMaskIntoConstraints = false
-        logoutButton.addSubview(spinner)
-        
-        NSLayoutConstraint.activate([
-            profileImageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 60),
-            profileImageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            profileImageView.widthAnchor.constraint(equalToConstant: 100),
-            profileImageView.heightAnchor.constraint(equalToConstant: 100),
-            
-            nameLabel.topAnchor.constraint(equalTo: profileImageView.bottomAnchor, constant: 20),
-            nameLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
-            nameLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
-            
-            emailLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 8),
-            emailLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
-            emailLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
-            
-            statusLabel.topAnchor.constraint(equalTo: emailLabel.bottomAnchor, constant: 24),
-            statusLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
-            statusLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
-            
-            logoutButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -40),
-            logoutButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
-            logoutButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
-            logoutButton.heightAnchor.constraint(equalToConstant: 50),
-            
-            spinner.centerXAnchor.constraint(equalTo: logoutButton.centerXAnchor),
-            spinner.centerYAnchor.constraint(equalTo: logoutButton.centerYAnchor),
-        ])
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        updateLanguageButtons()
     }
-    
-    private func loadUserInfo() {
-        emailLabel.text = AuthService.shared.currentUserEmail ?? "Not signed in"
+
+    private func configureAvatarImageView() {
+        avatarImageView.layer.cornerRadius = 50
+        avatarImageView.clipsToBounds = true
+        avatarImageView.contentMode = .scaleAspectFill
+        avatarImageView.backgroundColor = primaryColor.withAlphaComponent(0.1)
+
+        let config = UIImage.SymbolConfiguration(pointSize: 40, weight: .medium)
+        avatarImageView.image = UIImage(systemName: "person.fill", withConfiguration: config)
+        avatarImageView.tintColor = primaryColor
     }
-    
-    @objc private func didTapLogout() {
+
+    private func loadUserData() {
+        emailLabel.text = AuthService.shared.currentUserEmail ?? "user@example.com"
+
+        if let fullName = AuthService.shared.currentUserName {
+            nameLabel.text = fullName
+        } else if let email = AuthService.shared.currentUserEmail {
+            let name = email.components(separatedBy: "@").first ?? "User"
+            nameLabel.text = name.capitalized
+        } else {
+            nameLabel.text = NSLocalizedString("guest", comment: "Guest user name")
+        }
+
+        loadProfileImage()
+    }
+
+    private func loadProfileImage() {
+        guard let avatarURL = AuthService.shared.currentUserAvatarURL else {
+            return
+        }
+        Task {
+            do {
+                let (data, _) = try await URLSession.shared.data(from: avatarURL)
+                if let image = UIImage(data: data) {
+                    await MainActor.run {
+                        UIView.transition(with: avatarImageView, duration: 0.3, options: .transitionCrossDissolve) {
+                            self.avatarImageView.image = image
+                        }
+                    }
+                }
+            } catch {
+                print("ProfileViewController - Error loading avatar: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    private func updateLanguageButtons() {
+        let preferredLanguage = Locale.preferredLanguages.first ?? "en"
+        let isEnglishSelected = !preferredLanguage.starts(with: "es")
+        updateLanguageButtonAppearance(englishButton, isSelected: isEnglishSelected)
+        updateLanguageButtonAppearance(spanishButton, isSelected: !isEnglishSelected)
+    }
+
+    private func updateLanguageButtonAppearance(_ button: UIButton, isSelected: Bool) {
+        if isSelected {
+            button.backgroundColor = primaryColor
+            button.setTitleColor(.white, for: .normal)
+            button.layer.borderWidth = 0
+        } else {
+            button.backgroundColor = .white
+            button.setTitleColor(.label, for: .normal)
+            button.layer.borderWidth = 1
+            button.layer.borderColor = UIColor.separator.withAlphaComponent(0.3).cgColor
+        }
+    }
+
+    private func setLoading(_ isLoading: Bool) {
+        signOutButton.isEnabled = !isLoading
+
+        if isLoading {
+            signOutButton.setTitle("", for: .normal)
+            loadingIndicator.startAnimating()
+        } else {
+            signOutButton.setTitle(NSLocalizedString("sign_out", comment: "Sign out button"), for: .normal)
+            loadingIndicator.stopAnimating()
+        }
+
+        UIView.animate(withDuration: 0.2) {
+            self.signOutButton.alpha = isLoading ? 0.7 : 1.0
+        }
+    }
+
+    private func showError(_ message: String) {
+        let alert = UIAlertController(
+            title: NSLocalizedString("error", comment: "Error alert title"),
+            message: message,
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: NSLocalizedString("ok", comment: "OK button"), style: .default))
+        present(alert, animated: true)
+    }
+
+    @IBAction func englishButtonTapped(_ sender: UIButton) {
+        openLanguageSettings()
+    }
+
+    @IBAction func spanishButtonTapped(_ sender: UIButton) {
+        openLanguageSettings()
+    }
+
+    private func openLanguageSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
+    }
+
+    @IBAction func signOutButtonTapped(_ sender: UIButton) {
         setLoading(true)
         Task { @MainActor in
             do {
                 try await AuthService.shared.signOut()
-                
-                // Navigate back to login screen
-                if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                   let window = windowScene.windows.first {
-                    let storyboard = UIStoryboard(name: "Main", bundle: nil)
-                    let loginVC = storyboard.instantiateViewController(withIdentifier: "LoginViewController")
-                    window.rootViewController = loginVC
-                    UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve, animations: nil)
-                }
+                navigateToLogin()
             } catch {
-                statusLabel.text = error.localizedDescription
+                showError(error.localizedDescription)
                 setLoading(false)
             }
         }
     }
-    
-    private func setLoading(_ isLoading: Bool) {
-        logoutButton.isEnabled = !isLoading
-        
-        if isLoading {
-            logoutButton.setTitle("", for: .normal)
-            spinner.startAnimating()
-        } else {
-            logoutButton.setTitle("Sign Out", for: .normal)
-            spinner.stopAnimating()
-        }
-        
-        UIView.animate(withDuration: 0.2) {
-            self.logoutButton.alpha = isLoading ? 0.7 : 1.0
+
+    private func navigateToLogin() {
+        let storyboard = UIStoryboard(name: "Main", bundle: nil)
+        if let loginVC = storyboard.instantiateInitialViewController() {
+            loginVC.modalPresentationStyle = .fullScreen
+
+            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+               let window = windowScene.windows.first {
+                window.rootViewController = loginVC
+                window.makeKeyAndVisible()
+
+                UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve, animations: nil)
+            }
         }
     }
 }

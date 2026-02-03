@@ -1,0 +1,15 @@
+/* Localizable.strings (Spanish) */
+
+"error" = "Error";
+"ok" = "Aceptar";
+"cancel" = "Cancelar";
+"delete" = "Eliminar";
+"home-generate-button" = "GENERAR FRASES CON IA";
+"home-tab-item" = "Inicio";
+"saved-tab-item" = "Guardadas";
+"profile-tab-item" = "Perfil";
+"profile-language-label" = "Idioma de la App";
+"profile-signout-button" = "Cerrar Sesión";
+"saved-nav-item" = "Frases Guardadas";
+"saved-empty-title" = "No hay frases guardadas";
+"saved-empty-subtitle" = "Tus frases guardadas aparecerán aquí.\n¡Empieza a explorar y guarda tus favoritas!";
